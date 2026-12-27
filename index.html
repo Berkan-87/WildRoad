@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="tr">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>Cliff Trail 3D</title>
+    <meta name="claude:search" content="A small 3D off-road driving game on mountain cliff roads with multiple levels.">
+    <style>
+        :root {
+            box-sizing: border-box;
+            padding-top: env(safe-area-inset-top, 0px);
+            padding-bottom: env(safe-area-inset-bottom, 0px)
+        }
+
+        html,
+        body {
+            height: 100%;
+            margin: 0;
+            overflow: hidden
+        }
+
+        body {
+            background: #9fb8c8;
+            color: #fff;
+            font: 16px "Trebuchet MS", sans-serif;
+            user-select: none;
+            -webkit-user-select: none
+        }
+
+        canvas {
+            display: block
+        }
+
+        #m {
+            position: fixed;
+            top: env(safe-area-inset-top, 0px);
+            left: 0;
+            right: 0;
+            padding: 10px;
+            background: #0008;
+            text-align: center;
+            z-index: 10
+        }
+
+        #k {
+            position: fixed;
+            left: 8px;
+            right: 8px;
+            bottom: calc(10px + env(safe-area-inset-bottom, 0px));
+            display: flex;
+            gap: 8px;
+            z-index: 10
+        }
+
+        button {
+            flex: 1;
+            padding: 22px 4px;
+            font: inherit;
+            color: #fff;
+            background: #0009;
+            border: 1px solid #fff8;
+            border-radius: 10px;
+            touch-action: none
+        }
+
+        #overlay {
+            position: fixed;
+            inset: 0;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            background: #000a;
+            z-index: 20;
+            padding: 16px
+        }
+
+        #overlay.show {
+            display: flex
+        }
+
+        #panel {
+            background: #1b2a33;
+            border: 1px solid #fff4;
+            border-radius: 14px;
+            padding: 22px;
+            max-width: 360px;
+            width: 100%;
+            text-align: center
+        }
+
+        #panel h2 {
+            margin: 0 0 8px;
+            font-size: 22px
+        }
+
+        #panel p {
+            margin: 8px 0;
+            line-height: 1.4;
+            opacity: .9
+        }
+
+        #panel .btns {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            margin-top: 16px
+        }
+
+        #panel .btns button {
+            padding: 14px
+        }
+
+        #panel .btns button.primary {
+            background: #2e7d32;
+            border-color: #fff6
+        }
+    </style>
+</head>
+
+<body>
+    <div id="m">Yükleniyor...</div>
+    <div id="k">
+        <button id="L">Sol</button>
+        <button id="R">Sağ</button>
+        <button id="B">Fren / geri</button>
+        <button id="G">Gaz</button>
+    </div>
+    <div id="overlay">
+        <div id="panel"></div>
+    </div>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script type="module" src="./js/main.js"></script>
+</body>
+
+</html>

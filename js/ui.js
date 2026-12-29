@@ -1,4 +1,3 @@
-// HUD, overlay panelleri, tilt butonu. Tüm DOM işi burada.
 export function createUI() {
   const m = document.getElementById("m");
   const overlay = document.getElementById("overlay");
@@ -23,7 +22,7 @@ export function createUI() {
 
   function hideOverlay() { overlay.classList.remove("show"); }
 
-  // tilt butonu (sağ üstte)
+  // tilt butonu
   const tiltBtn = document.createElement("button");
   tiltBtn.id = "tiltBtn";
   tiltBtn.textContent = "Telefonu yatırarak sür";
@@ -31,5 +30,13 @@ export function createUI() {
     "position:fixed;right:8px;top:calc(52px + env(safe-area-inset-top,0px));flex:none;padding:10px;z-index:11;width:auto";
   document.body.appendChild(tiltBtn);
 
-  return { setHud, showOverlay, hideOverlay, tiltBtn };
+  // pause butonu
+  const pauseBtn = document.createElement("button");
+  pauseBtn.id = "pauseBtn";
+  pauseBtn.textContent = "⏸";
+  pauseBtn.style.cssText =
+    "position:fixed;left:8px;top:calc(52px + env(safe-area-inset-top,0px));padding:10px 14px;z-index:11;width:auto;font-size:18px";
+  document.body.appendChild(pauseBtn);
+
+  return { setHud, showOverlay, hideOverlay, tiltBtn, pauseBtn };
 }

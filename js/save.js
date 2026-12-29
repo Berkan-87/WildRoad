@@ -1,6 +1,6 @@
 // SaveManager: tüm kalıcı veri buradan geçer.
 // İçi şu an localStorage; yarın sunucuya taşımak istersen sadece bu dosya değişir.
-const KEY = "cliffTrail3d.save.v1";
+const KEY = "WildRoad3D.save.v1";
 
 const DEFAULT = {
   unlockedLevel: 0,        // kaçıncı level'a kadar açık (0-index)

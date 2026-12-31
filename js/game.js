@@ -6,6 +6,7 @@ import { createVehicle } from "./vehicle.js";
 import { createControls } from "./controls.js";
 import { createUI } from "./ui.js";
 import { createAudio } from "./audio.js";
+import { createHazards } from "./hazards.js";
 
 export function startGame() {
   const V = THREE;
@@ -39,6 +40,7 @@ export function startGame() {
   const vehicle = createVehicle(scene);
 
   let world = null;
+  let hazards = null;
   let levelIndex = 0;
   let state = "menu"; // menu | playing | falling | paused | complete | failed
   let last = 0;
@@ -71,6 +73,7 @@ export function startGame() {
     clearWorld();
     world = buildWorld(scene, cfg);
     world.resetRocks();
+    hazards = createHazards(scene, world, cfg);
 
     const T = world.theme;
     scene.background = new V.Color(T.sky);
@@ -178,6 +181,8 @@ export function startGame() {
     if (state === "playing") {
       const ev = vehicle.step(d, controls.K, controls.getTilt(), world);
       const s = vehicle.state;
+      const warning = hazards.update(d, s);
+      if (s.hp <= 0) ev.hpZero = true;
 
       // ses güncelle
       audio.update(s.u, controls.K.G, controls.K.B);
@@ -194,11 +199,11 @@ export function startGame() {
         audio.silence();
         audio.crash(2);
       } else if (ev.hpZero) {
-        levelFailed("Araç hasar aldı. Taşlarda daha yavaş git.");
+        levelFailed("Araç hasar aldı. Taşlarda ve hayvanlarda yavaşla.");
       } else if (ev.rolled) {
         levelFailed("Araç devrildi!");
       } else if (s.z > 6) {
-        ui.setHud(`Kalan ${Math.ceil(world.END - s.z)} m   Sağlamlık %${Math.ceil(s.hp)}   Hız ${Math.round(Math.abs(s.u) * 3.6)}`);
+        ui.setHud(`Kalan ${Math.ceil(world.END - s.z)} m   Sağlamlık %${Math.ceil(s.hp)}   Hız ${Math.round(Math.abs(s.u) * 3.6)}${warning ? "   " + warning : ""}`);
       }
     } else if (state === "falling") {
       vehicle.fallStep(d);
